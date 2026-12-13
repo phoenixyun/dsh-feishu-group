@@ -1,6 +1,7 @@
 {
   "name": "dsh-feishu-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "private": true,
   "type": "module",
   "description": "Feishu (Lark) channel for DeepSeek Harness: chat with the DSH agent on your PC from a Feishu private message.",
   "keywords": [
