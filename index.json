@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Feishu channel for DSH",
+    "zh": "飞书渠道（DSH）"
+  },
+  "description": {
+    "en": "Talk to your DSH agent from Feishu on your phone: private chats and group chats, approvals and questions answered on the phone, files in both directions, and one Feishu chat = one DSH session.",
+    "zh": "在飞书里接着用 PC 上的 DSH agent：私聊、群聊、手机点审批、文件双向，一个飞书聊天就是一个 DSH 会话。"
+  },
+  "metadata": {
+    "categories": {
+      "channel": {
+        "title": {
+          "en": "Channels",
+          "zh": "对话通道"
+        }
+      }
+    },
+    "labels": {
+      "feishu": {
+        "title": {
+          "en": "Feishu",
+          "zh": "飞书"
+        }
+      },
+      "remote": {
+        "title": {
+          "en": "Remote control",
+          "zh": "远程操作"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-feishu-plugin",
+      "title": {
+        "en": "Feishu channel",
+        "zh": "飞书渠道"
+      },
+      "description": {
+        "en": "Feishu (Lark) channel for DeepSeek Harness: chat with the DSH agent on your PC from a Feishu private chat or group. Approvals and multiple-choice questions are answered on the phone, files travel both ways, and one Feishu chat is bound to one DSH session. Say 建个群 to create a group bound to the current session.",
+        "zh": "把飞书接成 DSH 的对话通道：私聊或群里跟 PC 上的 agent 对话，权限审批和选择题在手机上答，文件双向。一个飞书聊天绑一个 DSH 会话；说「建个群」就能拉一个绑到当前会话的群。"
+      },
+      "author": "phoenixyun",
+      "homepage": "https://github.com/phoenixyun/dsh-feishu-plugin#readme",
+      "repository": {
+        "url": "https://github.com/phoenixyun/dsh-feishu-plugin"
+      },
+      "metadata": {
+        "category": "channel",
+        "keywords": [
+          "feishu",
+          "lark",
+          "channel",
+          "remote",
+          "approval",
+          "files"
+        ],
+        "labels": [
+          "feishu",
+          "remote"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797192743,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/phoenixyun/dsh-feishu-plugin",
+            "commit": "1e73e6e571a7fa6ce571baafd60bafe451f31df3"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -74,6 +74,21 @@ dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-plugin
 
 重启 DSH。启动后宿主行会自动订阅飞书事件（`autoStart: true`）。
 
+### 通过插件市场（自定义插件索引）安装
+
+本仓库根目录带一份 `index.json`（插件市场索引格式 1），所以这个仓库本身就能当索引源：
+
+1. 启用「自定义插件索引」组合包 `@deepseek-ai/dsh-experimental-plugin-market-bundle`（给「插件」页加一个**发现**标签）。
+2. 在发现/设置里添加索引源：`git+https://github.com/phoenixyun/dsh-feishu-plugin`
+   （Git 源默认读默认分支根目录的 `index.json`；写在子目录时用 `?path=…&ref=…`）。
+3. 搜「飞书」或 `feishu`，装对应版本。
+
+索引里的版本按 **Git 提交固定**（`source.commit`），所以每个新版本都要在 `index.json` 里加一条 `versions`（`version` + `publishTimestamp` + `commit` + `engines.dsh`），否则市场看到的一直是旧提交。
+
+`engines.dsh` 声明在 `package.json` 里，市场会据此判断兼容性（不兼容的版本不给默认安装）。
+
+> 注：npm 上的 `dsh-feishu-plugin` 这个名字属于别人（`moyuanhua`，v0.5.17），所以**不要**按 npm 分发；要发 npm 得先改名或换成 `@phoenixyun/dsh-feishu-plugin` 这样的 scope。
+
 ## 使用
 
 在飞书里私信这个机器人：
