@@ -16,7 +16,9 @@
  * so the page sits inside the existing settings shell instead of beside it.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-feishu-plugin',
+  // 2026-12-13：插件改名后这里必须同步。DSH 用 id 把客户端模块和已启用的插件行对应起来，
+  // 名字对不上就不会挂载——表现为「设置里飞书整页消失」。
+  id: 'dsh-feishu-group',
   factory: (require) => {
     const react = require('react');
     const h = react.createElement;
