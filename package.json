@@ -1,6 +1,6 @@
 {
   "name": "dsh-feishu-group",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Feishu (Lark) channel for DeepSeek Harness: groups for project work, private chat as the control room. One Feishu group is bound to one DSH session — say 建个群 to create it — with approvals, questions and files all handled from the phone.",
