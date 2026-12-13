@@ -1,4 +1,4 @@
-# dsh-feishu-plugin
+# dsh-feishu-group
 
 飞书（Lark）渠道插件：在手机飞书里给机器人发消息，电脑上的 DSH agent 干活，结果回到飞书。
 
@@ -53,7 +53,7 @@ ctx.on('user-questions/request', onQuestions, { global: true, prepend: true })
 插件目录就是本仓库。把它装进 desktop profile：
 
 ```powershell
-dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-plugin
+dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-group
 ```
 
 然后在 `~/.dsh/profiles/desktop/package.json` 的 `dsh.profile.bundles` 里加上包名：
@@ -65,7 +65,7 @@ dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-plugin
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
-        "dsh-feishu-plugin"
+        "dsh-feishu-group"
       ]
     }
   }
@@ -79,7 +79,7 @@ dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-plugin
 本仓库根目录带一份 `index.json`（插件市场索引格式 1），所以这个仓库本身就能当索引源：
 
 1. 启用「自定义插件索引」组合包 `@deepseek-ai/dsh-experimental-plugin-market-bundle`（给「插件」页加一个**发现**标签）。
-2. 在发现/设置里添加索引源：`git+https://github.com/phoenixyun/dsh-feishu-plugin`
+2. 在发现/设置里添加索引源：`git+https://github.com/phoenixyun/dsh-feishu-group`
    （Git 源默认读默认分支根目录的 `index.json`；写在子目录时用 `?path=…&ref=…`）。
 3. 搜「飞书」或 `feishu`，装对应版本。
 
@@ -87,7 +87,7 @@ dsh plugin --profile desktop add C:\Users\Abaiy\Downloads\dsh-feishu-plugin
 
 `engines.dsh` 声明在 `package.json` 里，市场会据此判断兼容性（不兼容的版本不给默认安装）。
 
-> 注：npm 上的 `dsh-feishu-plugin` 这个名字属于别人（`moyuanhua`，v0.5.17），所以**不要**按 npm 分发；要发 npm 得先改名或换成 `@phoenixyun/dsh-feishu-plugin` 这样的 scope。
+> 注：npm 上的 `dsh-feishu-group` 这个名字属于别人（`moyuanhua`，v0.5.17），所以**不要**按 npm 分发；要发 npm 得先改名或换成 `@phoenixyun/dsh-feishu-group` 这样的 scope。
 
 ## 使用
 
@@ -181,7 +181,7 @@ sessionQuery），不是「这个渠道用过的会话」。所以手机可以�
 存在插件自己的 `$DSH_HOME/feishu/state.json` 的 `settings` 字段里，**不用** DSH 的
 `dsh-settings` 命名空间——那个命名空间对 profile 安装的第三方插件不可用（能拿到的服务对象
 没有 `register()`，实测日志是 `settings service unusable`）。页面通过插件自己的 JSON 路由
-（`/.dsh-feishu-plugin/*`）读写，和参考的微信插件同一套做法：
+（`/.dsh-feishu-group/*`）读写，和参考的微信插件同一套做法：
 
 | 路由 | 用途 |
 |---|---|
@@ -311,7 +311,7 @@ DSH 的 Loader 会把首次 `import` 到的**字节**钉在进程里。实测下
 ```powershell
 node scripts/bump-version.mjs     # 复制成 v(N+1)、改版本常量、同步 host→runtime 的 import、重指两个壳、删旧文件
 pnpm test
-# 然后在插件页把 dsh-feishu-plugin 关掉再打开 —— 不需要重启应用
+# 然后在插件页把 dsh-feishu-group 关掉再打开 —— 不需要重启应用
 ```
 
 **已实测**：用这条路径把 v13→…→v18 逐版加载进运行中的应用，全程没有重启，日志每次

@@ -8,8 +8,8 @@
 # The row id matches the package name, which is also the Client module id.
 
 - insert:
-    - id: dsh-feishu-plugin
-      name: 'dsh-feishu-plugin'
+    - id: dsh-feishu-group
+      name: 'dsh-feishu-group'
       config:
         autoStart: true
         # Optional: pin scopes for the CLI's `event consume` call.

@@ -1,6 +1,6 @@
 {
-  "name": "dsh-feishu-plugin",
-  "version": "0.2.0",
+  "name": "dsh-feishu-group",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Feishu (Lark) channel for DeepSeek Harness: chat with the DSH agent on your PC from a Feishu private message.",
@@ -41,11 +41,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/phoenixyun/dsh-feishu-plugin.git"
+    "url": "git+https://github.com/phoenixyun/dsh-feishu-group.git"
   },
-  "homepage": "https://github.com/phoenixyun/dsh-feishu-plugin#readme",
+  "homepage": "https://github.com/phoenixyun/dsh-feishu-group#readme",
   "bugs": {
-    "url": "https://github.com/phoenixyun/dsh-feishu-plugin/issues"
+    "url": "https://github.com/phoenixyun/dsh-feishu-group/issues"
   },
   "author": "phoenixyun",
   "license": "MIT",
