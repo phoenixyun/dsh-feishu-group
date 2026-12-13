@@ -66,11 +66,11 @@
       "versions": [
         {
           "version": "0.7.0",
-          "publishTimestamp": 1797197633,
+          "publishTimestamp": 1797198064,
           "source": {
             "type": "git",
             "url": "https://github.com/phoenixyun/dsh-feishu-group",
-            "commit": "0943f3a72e413fbdefc27d4654d14bc43120841d"
+            "commit": "5c77aa981e866885329c6da68e9c4e89e0f07355"
           },
           "engines": {
             "dsh": ">=0.3.0-rc.1"
