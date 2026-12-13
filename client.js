@@ -388,6 +388,14 @@ window.__ModuleLoader__.load({
               onChange: (next) => edit('answerOnPhone', next),
             }),
             h(SwitchRow, {
+              label: '新会话使用完全权限',
+              hint: '开启后，从飞书新建的会话直接拿到完全文件权限，并且不再弹审批——手机用户不会卡在看不清的弹窗上。代价是那个会话里 agent 不再征求你同意。默认关。',
+              warning: draft.fullAccessForNewSessions === true ? '已开启：飞书新建的会话里 agent 不再询问就动手。' : '',
+              checked: draft.fullAccessForNewSessions === true,
+              disabled: state.busy,
+              onChange: (next) => edit('fullAccessForNewSessions', next),
+            }),
+            h(SwitchRow, {
               label: '允许非绑定会话推送',
               hint: '开启后，没有绑定飞书聊天的会话也能调用 send_to_feishu；只在只有一个飞书聊天时生效，有多个时仍然拒绝，避免发错人。',
               warning: draft.allowCrossSessionNotify === true ? '已开启：无关会话的输出可能被发到这个飞书聊天。' : '',
