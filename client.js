@@ -382,6 +382,14 @@ window.__ModuleLoader__.load({
               hint: '留空则使用 $DSH_HOME/feishu。改这里只影响之后新建的会话。',
               onChange: (next) => edit('workspacePath', next),
             }),
+            h(Field, {
+              label: '允许的聊天 ID',
+              value: draft.allowedChatIds,
+              disabled: state.busy,
+              placeholder: '例如 oc_xxx, oc_yyy（留空 = 全部拒绝）',
+              hint: '只接收这些飞书聊天的消息（私聊或群）。多个用逗号或空格分隔，填 chat id（oc_ 开头）。留空表示拒绝所有入站——必须先填你自己的聊天才能用。',
+              onChange: (next) => edit('allowedChatIds', next),
+            }),
             h(SwitchRow, {
               label: '在飞书上回答弹窗',
               hint: '需要你确认的操作和选择题会发到飞书（编号选项），桌面不再弹窗；未绑定飞书的会话仍在桌面回答。',
