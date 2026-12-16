@@ -111,6 +111,18 @@
           "engines": {
             "dsh": ">=0.3.0-rc.1"
           }
+        },
+        {
+          "version": "0.8.5",
+          "publishTimestamp": 1797449100,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/phoenixyun/dsh-feishu-group",
+            "commit": "3b7e40c932f04e622c56e9ad40dc9f9ef0ae8b8b"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.1"
+          }
         }
       ]
     }
