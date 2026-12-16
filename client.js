@@ -181,6 +181,10 @@ window.__ModuleLoader__.load({
         draft: null,
         diagnostics: null,
         showDiagnostics: false,
+        connecting: false,
+        testing: false,
+        connect: null,
+        testResult: null,
       });
 
       /**
@@ -254,6 +258,50 @@ window.__ModuleLoader__.load({
         }
       };
 
+      /** 扫码创建专属飞书应用（后台跑 lark-cli config init --new）。 */
+      const startConnect = async () => {
+        setState((prev) => ({ ...prev, connecting: true, error: '' }));
+        try {
+          const result = await request(`${PREFIX}/connect/start`, { method: 'POST', body: '{}' });
+          setState((prev) => ({ ...prev, connecting: false, connect: result }));
+        } catch (error) {
+          setState((prev) => ({ ...prev, connecting: false, error: error instanceof Error ? error.message : String(error) }));
+        }
+      };
+
+      /** 测试连接：whoami + auth scopes。 */
+      const testConnection = async () => {
+        setState((prev) => ({ ...prev, testing: true, error: '' }));
+        try {
+          const result = await request(`${PREFIX}/test`, { method: 'POST', body: '{}' });
+          setState((prev) => ({ ...prev, testing: false, testResult: result }));
+        } catch (error) {
+          setState((prev) => ({ ...prev, testing: false, error: error instanceof Error ? error.message : String(error) }));
+        }
+      };
+
+      // 扫码流程轮询：pending 时每 2 秒查一次状态，done/failed 自动停
+      react.useEffect(() => {
+        const c = state.connect;
+        if (!c || c.status !== 'pending') return;
+        const timer = setInterval(async () => {
+          try {
+            const s = await request(`${PREFIX}/connect/status`);
+            setState((prev) => ({ ...prev, connect: s }));
+          } catch {
+            /* 轮询失败忽略，下一拍再试 */
+          }
+        }, 2000);
+        return () => clearInterval(timer);
+      }, [state.connect && state.connect.status]);
+
+      // 扫码完成 → 整页刷新（状态/设置都会变）
+      react.useEffect(() => {
+        if (state.connect && state.connect.status === 'done') {
+          void load();
+        }
+      }, [state.connect && state.connect.status]);
+
       if (state.loading) {
         return h('div', { className: 'dsh-feishu' }, h('p', null, '正在读取飞书渠道状态…'));
       }
@@ -308,6 +356,55 @@ window.__ModuleLoader__.load({
               h('div', null, '新会话工作区'),
               h('div', { className: 'dsh-feishu-value' }, status.workspace ? String(status.workspace.title) : '（未解析）'),
             ),
+            h(
+              'div',
+              { className: 'dsh-feishu-row' },
+              h('div', null, '连接飞书'),
+              h(
+                'div',
+                { className: 'dsh-feishu-value' },
+                state.connect
+                  ? state.connect.status === 'done'
+                    ? '✅ 已创建，建议点「测试连接」确认'
+                    : state.connect.status === 'failed'
+                      ? `❌ 失败：${state.connect.error || '未知'}`
+                      : state.connect.url
+                        ? '⏳ 等待扫码确认…'
+                        : '⏳ 正在生成二维码…'
+                  : '未连接',
+              ),
+            ),
+            state.connect && state.connect.url
+              ? h(
+                  'p',
+                  { className: 'dsh-feishu-hint' },
+                  '用飞书手机端打开这个链接确认：',
+                  h('br'),
+                  h('a', { href: state.connect.url, target: '_blank', rel: 'noreferrer' }, state.connect.url),
+                )
+              : null,
+            h(
+              'div',
+              { className: 'dsh-feishu-actions' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'dsh-feishu-button dsh-feishu-primary',
+                  disabled: state.connecting || (state.connect && state.connect.status === 'pending'),
+                  onClick: () => void startConnect(),
+                },
+                state.connecting ? '启动中…' : '扫码创建专属飞书应用',
+              ),
+              h(
+                'button',
+                { type: 'button', className: 'dsh-feishu-button dsh-feishu-outline', disabled: state.testing, onClick: () => void testConnection() },
+                state.testing ? '测试中…' : '测试连接',
+              ),
+            ),
+            state.testResult
+              ? h('pre', { className: 'dsh-feishu-code' }, JSON.stringify(state.testResult, null, 2))
+              : null,
           ),
         ),
 
